@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+</head>
+<body>
+    <h1>Registro de Usuario</h1>
+    <form action="{{ url_for('registro') }}" method="POST">
+        <label>Usuario:</label>
+        <input type="text" name="usuario" required><br>
+
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena" required><br>
+
+        <label>Color favorito:</label>
+        <input type="color" name="color" required><br><br>
+
+        <input type="submit" value="Registrar">
+    </form>
+
+    {% if exito == True %}
+        <p style="color:green;">Usuario {{ usuario }} registrado con éxito 🎉</p>
+    {% elif exito == False %}
+        <p style="color:red;">Por favor completa el formulario</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('login') }}">Volver al Login</a>
+</body>
+</html>

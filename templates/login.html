@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesion</title>
+</head>
+<body>
+    <h1>Inicio de Sesion</h1>
+    <p>Introduce tu usuario y contrasena</p>
+    <form action="{{url_for('login')}}" method="POST">
+        <label for="">Usuario:</label>
+        <input type="text" name="usuario" 
+               value="{% if exito == True %}{{ usuario }}{% endif %}" required><br>
+        <label for="">Contrasena:</label>
+        <input type="password" name="contrasena" value="" required><br>
+        <input type="submit" value="Ingresar">
+    </form>
+    <br>
+    <a href="{{ url_for('registro')}}">Registrarse</a>
+    {% if exito ==True %}
+        <p style="color:green;">Bienvenido {{ usuario }}.Tu color favorito es {{ color }} </p>
+    {% elif exito == False %}
+        <p style="color:red;">{{ error }}</p> 
+    {% endif %}
+</body>
+</html>
